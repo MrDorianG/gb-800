@@ -1,0 +1,93 @@
+/* Piezas del mockup: perillas, LCD, display, teclado, aviso y galería. */
+:root {
+  --plata-alta: #c9cbcd; --plata: #b7b9bc; --plata-baja: #a0a3a6;
+  --tinta: #1a1b1d; --naranja-tinta: #703302; --naranja: #ff8a1e; --naranja-claro: #ff9a2e;
+  --texto: #eef0f2; --texto-suave: #c2c6cb; --texto-tenue: #9aa1a9;
+  --lcd-bg1: #ffa733; --lcd-bg2: #ef8a12; --lcd-ink: #2a1400;
+  --seg-on: #ff4026; --seg-off: #2c100e;
+}
+
+/* Perillas */
+.perilla-caja { position: absolute; border-radius: 50%; border: 1px solid #0e0f11;
+  background: radial-gradient(circle at 34% 28%, #737981 0%, #4a4e55 38%, #2d3035 72%, #17181b 100%);
+  box-shadow: 0 2px 3px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.3), inset 0 -2px 4px rgba(0,0,0,.55); }
+.perilla-caja::before { content: ""; position: absolute; inset: 1.5px; border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.13) 0 4deg, rgba(0,0,0,.3) 4deg 10deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 56%, #000 60% 82%, transparent 86%);
+  mask: radial-gradient(circle, transparent 0 56%, #000 60% 82%, transparent 86%); }
+.perilla-caja::after { content: ""; position: absolute; inset: 7px; border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #60656d, #3a3d42 55%, #24272b 100%);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.22), inset 0 -1px 2px rgba(0,0,0,.6); }
+.aguja { position: absolute; left: 50%; top: 3px; width: 2.5px; height: 13px; margin-left: -1.25px; border-radius: 2px;
+  background: linear-gradient(180deg, #fff, #d7dbe0); box-shadow: 0 0 3px rgba(255,255,255,.35);
+  transform-origin: 50% 14px; transform: rotate(calc(-135deg + var(--v, .5) * 270deg)); z-index: 2; }
+.ctrl.perilla .perilla-caja { width: 34px; height: 34px; left: 8px; top: 3px; }
+.ctrl.perilla .etq { top: 41px; left: 0; width: 50px; font-size: 10px; }
+.ctrl.perilla:hover .perilla-caja { filter: brightness(1.08); }
+.sinfin-caja { position: absolute; left: 3px; top: 3px; width: 38px; height: 38px; }
+.sinfin-caja .aguja { top: 2px; height: 12px; width: 3px; margin-left: -1.5px; transform-origin: 50% 17px;
+  transform: rotate(calc(var(--grados, 40) * 1deg)); }
+
+/* Pantallas LCD */
+.pantallas { position: absolute; display: flex; gap: 12px; }
+.lcd { position: relative; flex: none; height: 80px; box-sizing: border-box; padding: 2px; border-radius: 6px; background: #0b0c0e;
+  box-shadow: inset 0 0 0 1px #000, 0 1px 0 rgba(255,255,255,.22), 0 -1px 0 rgba(0,0,0,.55); }
+.lcd-vidrio { position: relative; width: 100%; height: 100%; border-radius: 4px; overflow: hidden;
+  background: linear-gradient(180deg, var(--lcd-bg1) 0%, var(--lcd-bg2) 100%);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,.28), inset 0 -1px 0 rgba(255,255,255,.28); }
+.lcd canvas { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: calc(100% - 20px); height: 60px; display: block; }
+.lcd-brillo { position: absolute; inset: 0; border-radius: 4px; pointer-events: none;
+  background: linear-gradient(114deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.08) 19%, rgba(255,255,255,0) 37%, rgba(0,0,0,0) 72%, rgba(0,0,0,.08) 100%);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }
+
+/* Display de dos dígitos */
+.digitos { position: absolute; width: 68px; height: 80px; box-sizing: border-box; padding: 2px; border-radius: 5px; background: #0b0c0e;
+  box-shadow: inset 0 0 0 1px #000, 0 1px 0 rgba(255,255,255,.22), 0 -1px 0 rgba(0,0,0,.55); }
+.digitos .vidrio { position: relative; width: 100%; height: 100%; border-radius: 3px; overflow: hidden;
+  background: linear-gradient(180deg, #1b0d0b, #0e0706); box-shadow: inset 0 2px 6px rgba(0,0,0,.8), inset 0 -1px 0 rgba(255,255,255,.08); }
+.digitos canvas { width: 100%; height: 100%; display: block; }
+
+/* Teclado */
+.teclado { position: absolute; left: 10px; top: 488px; width: 1380px; height: 74px; border-radius: 4px; overflow: hidden;
+  background: #111214; box-shadow: inset 0 2px 5px rgba(0,0,0,.75), 0 1px 0 rgba(255,255,255,.16); }
+.tk-blanca { position: absolute; top: 0; height: 74px; box-sizing: border-box; border-right: 1px solid #8a8780; border-radius: 0 0 3px 3px;
+  background: linear-gradient(180deg, #f4f2ec 0%, #eae7df 62%, #d3cfc4 100%);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -5px 0 rgba(0,0,0,.07);
+  font: 600 8px/1 var(--f); color: #87837b; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 3px; }
+.tk-blanca.pulsada { background: linear-gradient(180deg, #ffb04a 0%, #ff8a1e 66%, #dd6c0b 100%); color: #3a1b00;
+  box-shadow: inset 0 3px 6px rgba(120,50,0,.45), inset 0 -4px 0 rgba(0,0,0,.12); }
+.tk-negra { position: absolute; top: 0; height: 46px; border-radius: 0 0 2px 2px; z-index: 2;
+  background: linear-gradient(180deg, #3c4046 0%, #1b1d20 55%, #08090a 100%);
+  box-shadow: 0 3px 4px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.2), inset 0 -2px 0 rgba(0,0,0,.6); }
+.tk-negra.pulsada { background: linear-gradient(180deg, #ff9a2e 0%, #d16b0d 70%, #9c4c06 100%);
+  box-shadow: 0 2px 3px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.3); }
+
+.mock .aviso { position: absolute; left: 6px; top: 566px; width: 1388px; height: 22px; text-align: center; white-space: nowrap; overflow: hidden;
+  font: 500 11px/22px var(--f); letter-spacing: .01em; color: #aab1b9; }
+
+/* --- Galería de componentes --- */
+.vitrina.oscura { background: radial-gradient(circle at 50% 35%, #34373b, #1c1e21) !important; }
+.led.grande { width: 24px; height: 24px; box-shadow: 0 0 0 5px #131416, 0 0 16px 4px rgba(255,80,44,.55), inset 0 2px 2px rgba(255,255,255,.55); }
+.led.off.grande { box-shadow: 0 0 0 5px #131416, inset 0 3px 5px rgba(0,0,0,.7); }
+.g-boton { position: static; width: 66px; height: 30px; font-size: 12px; }
+.g-boton.g-hover { filter: brightness(1.1); }
+.g-boton.g-press { filter: none; transform: translateY(1px); text-shadow: none;
+  background: linear-gradient(180deg, #282b2f 0%, #313439 60%, #26292d 100%);
+  box-shadow: inset 0 2px 3px rgba(0,0,0,.55), inset 0 -1px 0 rgba(255,255,255,.06); }
+.g-holder { position: relative; width: 36px; height: 146px; }
+.g-holder .ctrl { left: 4px; top: 6px; }
+.g-holder .fader { transform: scale(1.22); transform-origin: 0 0; }
+.pieza .vitrina.columna { flex-direction: column; gap: 8px; padding: 14px 0; }
+.g-knob { position: relative; width: 68px; height: 68px; }
+.g-knob::after { inset: 14px; }
+.g-knob .aguja { top: 5px; height: 26px; width: 5px; margin-left: -2.5px; transform-origin: 50% 29px; transform: rotate(-42deg); }
+.g-lcd { width: 158px; height: 76px; border-radius: 6px; border: 2px solid #0b0c0e; box-shadow: 0 1px 0 rgba(255,255,255,.2), inset 0 0 0 1px #000; }
+.g-lcd canvas { width: 100%; height: 100%; display: block; border-radius: 4px; }
+.g-dig { width: 86px; height: 100px; border-radius: 6px; border: 2px solid #0b0c0e; background: #100807; box-shadow: 0 1px 0 rgba(255,255,255,.2), inset 0 2px 7px rgba(0,0,0,.8); }
+.g-dig canvas { width: 100%; height: 100%; display: block; }
+.g-teclas { display: flex; gap: 2px; align-items: flex-start; }
+.g-tecla-b { width: 22px; height: 78px; border-radius: 0 0 3px 3px; border-right: 1px solid #77746d;
+  background: linear-gradient(180deg, #f4f2ec, #eae7df 62%, #d3cfc4); box-shadow: inset 0 1px 0 #fff; }
+.g-tecla-b.pulsada { background: linear-gradient(180deg, #ffb04a, #ff8a1e 66%, #dd6c0b); box-shadow: inset 0 3px 6px rgba(120,50,0,.45); }
+.g-tecla-n { width: 14px; height: 48px; margin: 0 -8px 0 -8px; z-index: 2; border-radius: 0 0 2px 2px;
+  background: linear-gradient(180deg, #3c4046, #1b1d20 55%, #08090a); box-shadow: 0 3px 4px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.2); }

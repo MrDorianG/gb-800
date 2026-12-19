@@ -1,0 +1,26 @@
+# ROMs y firmware de Roland: nunca se commitean
+roms/
+*.bin
+
+# Service notes y manuales de terceros (material con copyright)
+docs/referencias/
+
+# Clon del repo de JADE (tiene su propio git)
+gearmulator/
+
+# Compilación y audio generado a partir de las ROMs
+build/
+salida/
+*.wav
+
+# Notas de trabajo de los agentes
+.superpowers/
+
+# Imágenes y grabaciones de terceros
+docs/diseno/referencias/
+*.mp3
+
+# Proyectos de FL y ajustes locales
+*.flp
+.claude/settings.local.json
+$null

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garyware GD-800 · Diseño del panel (propuesta v1)</title>
+<meta name="description" content="Propuesta de diseño estético para el panel del emulador JD-800 Garyware GD-800: mockup interactivo, paleta, componentes, lista de cambios y plan. Documento previo a tocar el plugin.">
+<link rel="stylesheet" href="doc.css">
+<link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="detalles.css">
+</head>
+<body>
+
+<header class="barra">
+  <span class="marca-mini">Garyware <span>GD-800</span></span>
+  <nav>
+    <a href="#resumen">Resumen</a>
+    <a href="#mockup">Mockup</a>
+    <a href="#paleta">Paleta</a>
+    <a href="#componentes">Componentes</a>
+    <a href="#tipografia">Tipografía</a>
+    <a href="#cambios">Cambios</a>
+    <a href="#estados">Estados</a>
+    <a href="#plan">Plan</a>
+    <a href="#preguntas">A aprobar</a>
+  </nav>
+</header>
+
+<main class="hoja">
+
+  <section class="hero">
+    <div class="ceja">Propuesta de diseño · v1 · 19 dic 2026</div>
+    <h1>Garyware <em>GD-800</em><br>el panel</h1>
+    <p class="bajada">Cómo se vería el emulador del JD-800 si el panel plateado, las canaletas, las pantallas y los LEDs se dibujaran como piezas de hardware y no como controles por defecto. Este documento es la referencia para aprobar: <strong>todavía no se tocó nada del plugin.</strong></p>
+    <div class="fichas">
+      <span class="ficha ambar">Propuesta · esperando aprobación</span>
+      <span class="ficha">1400 × 594 lógicos</span>
+      <span class="ficha ok">0 de 64 clics errados a 2/3 y 2×</span>
+      <span class="ficha">GPL v3</span>
+      <span class="ficha">Sin logos ni material de terceros</span>
+    </div>
+  </section>
+
+  <!-- 01 ------------------------------------------------------------------ -->
+  <section id="resumen">
+    <div class="sec-cab"><span class="n">01</span><h2>Qué cambia y qué no</h2></div>
+    <div class="tarjetas">
+      <div class="tarjeta">
+        <span class="etq">Lo que se ve hoy</span>
+        <h3>JUCE con piloto automático</h3>
+        <p>Los sliders ya tienen canaleta y los botones ya son oscuros, pero el relieve es plano: rectángulos rellenos con un borde. El botón de ROMs, el del color de pantalla, el reparto MIDI, el teclado y el aviso salen con el <code>LookAndFeel_V4</code> casi de fábrica (grises, rectangulares, con la tipografía del sistema). Las luces son círculos sin halo y las pantallas no tienen vidrio ni marco.</p>
+      </div>
+      <div class="tarjeta">
+        <span class="etq">Lo que se propone</span>
+        <h3>Hardware dibujado con código</h3>
+        <p>Bisel, sombra y brillo en botones y tapas; una textura de cepillado procedural muy suave en el plateado y el grafito; LCD con marco negro, vidrio, reflejo diagonal y matriz de puntos; display de 7 segmentos con glow; LEDs con núcleo y halo; tipografía Barlow (SIL OFL) igual en todo el panel. Cero imágenes, cero logos, cero ROMs.</p>
+      </div>
+      <div class="tarjeta">
+        <span class="etq">Lo que no cambia</span>
+        <h3>Nada de comportamiento</h3>
+        <p>Las coordenadas de <code>zonas()</code> y de cada control quedan iguales; también los números MIDI, los sliders, los clics, el arrastre, la rueda y lo que manda el firmware. La meta es que <code>prueba_ventana</code> siga dando 0 de 64 clics errados a 2/3 y 2× y que <code>prueba_plugin</code>/<code>ctest</code> sigan verdes. No se toca JADE ni el <code>Procesador</code>.</p>
+      </div>
+    </div>
+    <div class="aviso-doc"><b>Esto es una propuesta, no un hecho.</b> Todo lo de abajo está en <code>docs/diseno/</code> (este documento, el mockup y las fuentes). Recién con tu aprobación se editan <code>plugin/src/ventana.cpp</code> y <code>ventana.h</code>. La pestaña «Captura actual» del mockup es el panel de hoy tal cual lo dibuja el build Release.</div>
+    <div class="sin-cambios">Mientras tanto no se modificó ningún archivo de <code>plugin/</code>, <code>emulador/</code> ni de JADE. Lo único nuevo es este documento, el mockup, las fuentes OFL y la skill del proyecto.</div>
+  </section>
+
+  <!-- 02 ------------------------------------------------------------------ -->
+  <section id="mockup">
+    <div class="sec-cab"><span class="n">02</span><h2>El panel, propuesto</h2></div>
+    <p class="lema">Un mockup que vive en el navegador: usa las mismas coordenadas que <code>Panel::Panel()</code> y se escala igual que <code>Ventana::resized()</code>. <b>Es interactivo</b> (arrastrá sliders, perillas, el sinfín y el teclado; probá el botón LCD y las pastillas de color). La propuesta no es un redibujo libre: es una capa de pintura nueva sobre la misma geometría.</p>
+
+    <div class="escena" id="escena">
+      <div class="escena-mando">
+        <div class="titulo">GD-800 <small>mockup 1400 × 594</small></div>
+        <div class="botonera">
+          <button type="button" class="activo" data-vista="mockup">Mockup propuesto</button>
+          <button type="button" data-vista="real">Captura actual</button>
+        </div>
+        <div class="lcd-pastillas">
+          <span>LCD</span>
+          <button type="button" data-color="naranja" class="on" title="Naranja"></button>
+          <button type="button" data-color="verde" title="Verde"></button>
+          <button type="button" data-color="azul" title="Azul"></button>
+        </div>
+      </div>
+      <div class="escena-caja" id="caja">
+        <div id="escala" style="width:1400px;height:594px"><div class="mock" id="mock"></div></div>
+        <img id="captura-real" src="actual.png" alt="Captura del panel actual antes de la propuesta">
+      </div>
+      <div class="escena-pie">
+        <span>Sin assets de terceros: el mockup es HTML, CSS y canvas. Las fuentes están en <code>fuentes/</code> (Barlow, SIL OFL 1.1).</span>
+        <span>El estado de las luces es de ejemplo, como el que muestra el firmware en un patch.</span>
+      </div>
+    </div>
+
+    <div class="tarjetas" style="margin-top:18px">
+      <div class="tarjeta"><span class="etq">Fondo</span><h3>Plata, franja y banda</h3><p>Degradado vertical con luz arriba, cepillado casi imperceptible, franja inclinada con bisel y filete claro, banda inferior grafito con separador luminoso.</p></div>
+      <div class="tarjeta"><span class="etq">Secciones</span><h3>Cabeceras en relieve</h3><p>Las diez secciones de arriba ganan cabecera de 18 px con degradado y sombra, borde con luz inferior y, sólo en TVF, título naranja con barra de acento.</p></div>
+      <div class="tarjeta"><span class="etq">Controles</span><h3>Sliders y perillas</h3><p>Canaleta hundida con marcas, tapa con degradado, raya y sombra; al agarrar se aclara. Perillas con moleteado radial y aguja blanca de −135° a +135°.</p></div>
+      <div class="tarjeta"><span class="etq">Luz</span><h3>LEDs, LCD y display</h3><p>LED con anillo oscuro, núcleo radial y halo rojo. LCD con marco, reflejo de vidrio y matriz 5×8. Display de dos dígitos rojo con glow. Teclado marfil, negras grafito y pulsada naranja.</p></div>
+    </div>
+  </section>
+
+  <!-- 03 ------------------------------------------------------------------ -->
+  <section id="paleta">
+    <div class="sec-cab"><span class="n">03</span><h2>Paleta y contraste</h2></div>
+    <p class="lema">Los tonos salen de fotos del 800 y de lo que ya hay en <code>ventana.cpp</code>; se ordenan en tokens con un solo nombre cada uno. <b>Los contrastes están calculados</b> con la fórmula WCAG sobre los pares que se usan de verdad (texto sobre su fondo), no a ojo.</p>
+
+    <div class="subt">Materiales</div>
+    <div class="swatches">
+      <div class="sw"><div class="c" style="background:#c9cbcd"></div><div class="t"><b>Plata alta</b><span>Inicio del degradado del panel</span><code>#c9cbcd</code></div></div>
+      <div class="sw"><div class="c" style="background:#b7b9bc"></div><div class="t"><b>Plata base</b><span>Tinta encima: 8.8:1</span><code>#b7b9bc</code></div></div>
+      <div class="sw"><div class="c" style="background:#a0a3a6"></div><div class="t"><b>Plata baja</b><span>Pie del panel; tinta 6.8:1</span><code>#a0a3a6</code></div></div>
+      <div class="sw"><div class="c" style="background:linear-gradient(180deg,#3b3d41,#26282b)"></div><div class="t"><b>Grafito 0–2</b><span>Banda y teclas; texto 9.5:1 a 11.6:1</span><code>#3b3d41 · #303236 · #222428</code></div></div>
+      <div class="sw"><div class="c" style="background:linear-gradient(90deg,#090a0b,#1b1d20 48%,#0c0d0f)"></div><div class="t"><b>Canaleta</b><span>Canal de sliders, marcos y pozos</span><code>#0f1012</code></div></div>
+      <div class="sw"><div class="c" style="background:linear-gradient(180deg,#6b7077 0%,#4b4f55 36%,#2c2f34 100%)"></div><div class="t"><b>Tapa de slider</b><span>Relieve + raya blanca (también en perillas)</span><code>#6b7077 → #2c2f34</code></div></div>
+      <div class="sw"><div class="c" style="background:#1a1b1d"></div><div class="t"><b>Tinta</b><span>Rótulos sobre plata: 8.8:1 (4.94:1 el ocre)</span><code>#1a1b1d</code></div></div>
+      <div class="sw"><div class="c" style="background:#703302"></div><div class="t"><b>Ocre de envolventes</b><span>Etiquetas ENV sobre plata: 4.94:1</span><code>#703302</code></div></div>
+      <div class="sw"><div class="c" style="background:linear-gradient(180deg,#3d3f43,#303236 28%,#24262a)"></div><div class="t"><b>Banda inferior</b><span>Aviso normal: 5.8:1; aviso de error: 8.6:1</span><code>#3d3f43 → #24262a</code></div></div>
+    </div>
+
+    <div class="subt">Luz y pantallas</div>
+    <div class="swatches">
+      <div class="sw"><div class="c" style="background:#ff8a1e"></div><div class="t"><b>Naranja acento</b><span>Sobre grafito, no como texto sobre plata (1.2:1)</span><code>#ff8a1e / #ff9a2e</code></div></div>
+      <div class="sw"><div class="c" style="background:#eef0f2"></div><div class="t"><b>Texto claro</b><span>Sobre grafito: 9.5:1 a 11.6:1</span><code>#eef0f2 · #c2c6cb</code></div></div>
+      <div class="sw"><div class="c" style="background:radial-gradient(circle at 35% 30%,#ff927c 0%,#ff3b22 46%,#9b1808 100%)"></div><div class="t"><b>LED prendido</b><span>Halo rojo suave; anillo oscuro de 1.5 px</span><code>#ff927c → #9b1808</code></div></div>
+      <div class="sw"><div class="c" style="background:radial-gradient(circle at 35% 30%,#6a261c 0%,#40150f 55%,#280c08 100%)"></div><div class="t"><b>LED apagado</b><span>Vidrio oscuro sin halo</span><code>#6a261c → #280c08</code></div></div>
+      <div class="sw"><div class="c" style="background:linear-gradient(180deg,#ffa733,#ef8a12)"></div><div class="t"><b>LCD naranja</b><span>Tinta #2a1400: 9.0:1 a 6.9:1</span><code>#ffa733 → #ef8a12</code></div></div>
+      <div class="sw"><div class="c" style="background:linear-gradient(180deg,#a2e24f,#7fc637)"></div><div class="t"><b>LCD verde</b><span>Tinta #102300: 10.7:1 a 8.0:1</span><code>#a2e24f → #7fc637</code></div></div>
+      <div class="sw"><div class="c" style="background:linear-gradient(180deg,#1c66dd,#154fb8)"></div><div class="t"><b>LCD azul</b><span>Tinta #f4f9ff: 5.0:1 a 7.0:1</span><code>#1c66dd → #154fb8</code></div></div>
+      <div class="sw"><div class="c" style="background:linear-gradient(180deg,#1b0d0b,#0e0706);display:flex;align-items:center;justify-content:center"><span style="font:700 30px var(--fc);color:#ff4026;text-shadow:0 0 10px rgba(255,64,38,.75)">88</span></div><div class="t"><b>Display rojo</b><span>Segmento #ff4026 (5.4:1), apagado #2c100e</span><code>#ff4026 · #2c100e</code></div></div>
+    </div>
+  </section>
+
+  <!-- 04 ------------------------------------------------------------------ -->
+  <section id="componentes">
+    <div class="sec-cab"><span class="n">04</span><h2>Materiales y componentes</h2></div>
+    <p class="lema">Cada pieza es la que va a dibujar <code>ventana.cpp</code>, a tamaño real de panel lógico. Lo que se ve acá es lo que se propone pintar, no una maqueta aparte.</p>
+    <div class="galeria">
+      <div class="pieza"><div class="vitrina" data-pieza="boton"></div><div class="texto"><h4>Botón · reposo · hover · apretado</h4><p>Bisel superior claro, sombra inferior y borde oscuro. Hover aclara 10%; al apretar baja 1 px y pasa a sombra interior. Reemplaza el relleno plano de <code>Boton::paintButton</code>.</p></div></div>
+      <div class="pieza"><div class="vitrina" data-pieza="botonluz"></div><div class="texto"><h4>Botón con luz</h4><p>LED de 7 px a la izquierda, integrado en el bisel; prendido con halo, apagado vidrio oscuro. El parpadeo de <code>Luz::Titila</code> se mantiene igual.</p></div></div>
+      <div class="pieza"><div class="vitrina" data-pieza="botonlcd"></div><div class="texto"><h4>Botón LCD</h4><p>El botón del color de las pantallas deja de ser un gris de fábrica: toma el color activo (naranja, verde o azul) y la tinta del tema. Mismo clic y mismo lugar.</p></div></div>
+      <div class="pieza"><div class="vitrina" data-pieza="slider"></div><div class="texto"><h4>Slider</h4><p>Canaleta hundida con borde claro abajo, marcas cada 10% (más largas en 0, 50 y 100%), tapa con degradado, raya blanca y sombra; al agarrarla se aclara. Debajo, la etiqueta.</p></div></div>
+      <div class="pieza"><div class="vitrina" data-pieza="perilla"></div><div class="texto"><h4>Perilla · Coarse / Fine</h4><p>Moleteado radial de 36 dientes, relieve y aguja blanca. Recorrido de 270°: −135° en 0, derecha arriba en 64, +135° en 127.</p></div></div>
+      <div class="pieza"><div class="vitrina" data-pieza="sinfin"></div><div class="texto"><h4>Sinfín · Waveform</h4><p>Misma perilla que Coarse/Fine pero la aguja salta 15° por paso, como <code>Sinfin::girar()</code>. Reemplaza el círculo plano con punto.</p></div></div>
+      <div class="pieza"><div class="vitrina oscura" data-pieza="led"></div><div class="texto"><h4>LED rojo</h4><p>Prendido: núcleo cálido, anillo oscuro y halo. Apagado: vidrio marrón oscuro con brillo, sin halo. Es el mismo LED en luces de grupo y en botones.</p></div></div>
+      <div class="pieza"><div class="vitrina" data-pieza="lcd"></div><div class="texto"><h4>Pantalla LCD</h4><p>Marco negro con bisel, vidrio con degradado, sombra interior y reflejo diagonal; matriz 5×8 con los mismos puntos que <code>Pantallas::paint</code> (apagados al 7%).</p></div></div>
+      <div class="pieza"><div class="vitrina" data-pieza="digitos"></div><div class="texto"><h4>Display de 2 dígitos</h4><p>Marco y vidrio oscuro; segmentos rojos con glow y apagados apenas visibles. Las posiciones de los segmentos no se tocan.</p></div></div>
+      <div class="pieza"><div class="vitrina" data-pieza="teclado"></div><div class="texto"><h4>Teclado</h4><p>Blancas marfil con etiqueta C1…C8 y negras grafito con relieve; la tecla pulsada (mouse o MIDI) se pinta naranja. Mismo rango 24–108 y mismo ancho de tecla.</p></div></div>
+    </div>
+  </section>
+
+  <!-- 05 ------------------------------------------------------------------ -->
+  <section id="tipografia">
+    <div class="sec-cab"><span class="n">05</span><h2>Tipografía</h2></div>
+    <p class="lema">Una sola familia para todo el panel: <b>Barlow</b> y <b>Barlow Condensed</b> (Jeremy Tribby, SIL OFL 1.1). Hoy cada control usa la fuente por defecto de JUCE; la propuesta la reemplaza por esta en rótulos, marca, botones, aviso, LCD (la matriz 5×8 se dibuja igual, con los puntos de siempre) y display.</p>
+    <div class="tipo-caja">
+      <div class="tipo-muestra">
+        <div class="grande">GD-800</div>
+        <div class="italica">Garyware</div>
+        <div class="rot">Cabecera de sección · Condensed 700 · 13 px</div>
+        <div class="cond">PALETTE · LFO 1 · PITCH ENV · WG · TVF · TVA</div>
+        <div class="sample">Rótulos y sliders: Barlow 600 9.5–10 px. Botones: Barlow 600 11 px (10 px si el texto es largo). Aviso: Barlow 500 11 px. LCD: 22 y 16 columnas de 5×8 puntos por renglón.</div>
+      </div>
+      <div class="notas">
+        <div class="nota"><b>Por qué Barlow</b>Grotesca de bajo contraste con aire técnico, sin ser una fuente de fantasía: da el tono de serigrafía de panel sin copiar la tipografía de ninguna marca.</div>
+        <div class="nota"><b>Jerarquía</b>Marca 40 px (condensed 700, itálica en «Garyware») · cabeceras 13 px · títulos de banda 11 px · botones 11 px · sliders 9.8 px (8.4 px los largos) · grupos 9.5 px · teclas C1…C8 8 px.</div>
+        <div class="nota"><b>Licencia</b>Barlow y Barlow Condensed son SIL OFL 1.1: se pueden empaquetar, con su <code>OFL.txt</code> al lado. Acá en <code>docs/diseno/fuentes/</code> están los woff2 para este HTML; JUCE necesita TTF (los woff2 no los lee JUCE).</div>
+        <div class="nota"><b>Contrapartida</b>Sumar 4 TTF a <code>BinaryData</code> agrega ~400 KB al binario y obliga a tocar <code>CMakeLists.txt</code>. Si pesa mucho, se usa la del sistema (Bahnschrift / Segoe UI) y se conserva todo lo demás.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 ------------------------------------------------------------------ -->
+  <section id="cambios">
+    <div class="sec-cab"><span class="n">06</span><h2>Lista de cambios, por archivo y función</h2></div>
+    <p class="lema">Todo lo que habría que tocar cuando apruebes. <b>Ninguna fila cambia coordenadas, números MIDI ni lógica de clics.</b> Las de riesgo bajo son de pintura; las medias conviene hacerlas en su propia etapa y volver a pasar la prueba.</p>
+
+    <div class="cab-grupo"><h3>plugin/src/ventana.cpp</h3><span>pintura, fuentes y LookAndFeel</span></div>
+    <div class="tabla-env"><table>
+      <thead><tr><th>ID</th><th>Dónde</th><th>Qué cambia</th><th>Riesgo</th></tr></thead>
+      <tbody>
+        <tr><td><span class="id">C1</span></td><td><b>Paleta</b><br><code>ventana.cpp:12-16</code></td><td>Las 16 constantes de color pasan a ser tokens de la sección 03 (plata alta/base/baja, grafito, canaleta, tapa, tinta, ocre, naranja, LED, display y LCD por tema). Los nombres viejos quedan como alias para no tocar cada uso.</td><td><span class="pill">bajo</span></td></tr>
+        <tr><td><span class="id">C2</span></td><td><b>Panel::paint</b><br>fondo y secciones<br><code>593-604 · 621-630</code></td><td>Degradado vertical de tres tonos con luz arriba; textura de cepillado procedural muy suave, horneada una vez en dos <code>juce::Image</code> cacheadas (plata 1400×318 y banda 1400×276); franja con filete biselado y sombra; separador de banda con luz; sección con cabecera de 18 px en relieve (degradado, luz arriba, sombra abajo), borde con luz inferior y TVF con barra naranja. Ningún rectángulo se mueve.</td><td><span class="pill">bajo</span></td></tr>
+        <tr><td><span class="id">C3</span></td><td><b>Panel::paint</b><br>rótulos y luces<br><code>631-643</code></td><td>Rótulos con Barlow 10 px y color por fondo (tinta, ocre, <code>#c2c6cb</code> sobre oscuro, <code>#ffb35c</code> en naranja oscuro). Luz de grupo: anillo oscuro de 1.5 px, LED radial y halo rojo sólo si está prendida; el apagado es vidrio oscuro.</td><td><span class="pill">bajo</span></td></tr>
+        <tr><td><span class="id">C4</span></td><td><b>Boton::paintButton</b><br><code>138-150</code></td><td>Bisel: degradado vertical, luz interior arriba, sombra abajo y borde de 1 px; hover aclara ~10%; apretado baja 1 px y cambia a sombra interior; LED integrado en los botones con luz; Barlow 600 11 px (achicado si el texto no entra); estado deshabilitado atenuado.</td><td><span class="pill">bajo</span></td></tr>
+        <tr><td><span class="id">C5</span></td><td><b>Control::paint</b><br>sliders<br><code>188-222</code></td><td>Canaleta con borde claro abajo y sombra interior, marcas cada 10% (más largas en 0, 50 y 100%), tapa con degradado, raya blanca y sombra; agarrada se aclara; etiqueta Barlow con ocre (<code>#703302</code>) para <code>env</code> y <code>#c2c6cb</code> sobre oscuro. El cálculo tapa/recorrido queda igual.</td><td><span class="pill">bajo</span></td></tr>
+        <tr><td><span class="id">C6</span></td><td><b>Control::paint</b><br>perillas<br><code>196-207</code></td><td>Perilla de 34 px con moleteado radial (dientes alternando luz y sombra), relieve circular y sombra; aguja blanca de 5 a 14 px que gira entre −135° y +135°, como ya calcula el código.</td><td><span class="pill">bajo</span></td></tr>
+        <tr><td><span class="id">C7</span></td><td><b>Sinfin::paint</b><br><code>285-294</code></td><td>La misma perilla de C6 (38 px) con aguja que sigue <code>m_giro</code>, 15° por paso. Reemplaza el círculo plano con punto.</td><td><span class="pill">bajo</span></td></tr>
+        <tr><td><span class="id">C8</span></td><td><b>Pantallas::paint</b><br><code>62-96</code></td><td>Marco negro con bisel y luz inferior, vidrio del tema con degradado, sombra interior, reflejo diagonal y puntos apenas redondeados; se conservan <code>punto</code>, <code>Relleno</code>, <code>Separacion</code> y el apagado al 7%. <code>fondo()</code> y <code>letra()</code> toman los hex nuevos (los usa el botón LCD).</td><td><span class="pill">bajo</span></td></tr>
+        <tr><td><span class="id">C9</span></td><td><b>Digitos::paint</b><br><code>104-122</code></td><td>Marco con bisel, fondo de vidrio oscuro con degradado, segmentos prendidos con glow (segunda pasada o <code>DropShadow</code>) y apagados en <code>#2c100e</code>. Las posiciones de los segmentos no se tocan.</td><td><span class="pill">bajo</span></td></tr>
+        <tr><td><span class="id">C10</span></td><td><b>Controles del sistema</b><br><code>447-514 · 556-562 · 125</code></td><td><code>m_carpeta</code>, <code>m_color</code> y <code>m_reparto</code> dejan de salir con <code>LookAndFeel_V4</code> de fábrica: <code>m_aspecto</code> pasa a ser un LnF propio que pinta botones, label y tooltip con el estilo del panel. <code>m_color</code> conserva su color de LCD y <code>m_reparto</code> su estado deshabilitado. Alternativa más quirúrgica: <code>m_carpeta</code> y <code>m_reparto</code> pasan a <code>Boton</code> sin luz.</td><td><span class="pill">bajo</span></td></tr>
+        <tr><td><span class="id">C11</span></td><td><b>m_teclado</b><br><code>516-520</code> + LnF nuevo</td><td>Un <code>AspectoTeclado</code> derivado de <code>LookAndFeel_V4</code> pinta blancas marfil (con etiqueta C1…C8 en los Do), negras grafito con bisel y la tecla pulsada en naranja. Se conservan rango 24–108 y <code>setKeyWidth(Ancho/50)</code>, así que los clics caen igual.</td><td><span class="pill med">medio</span></td></tr>
+        <tr><td><span class="id">C12</span></td><td><b>m_aviso y tooltips</b><br><code>521-523 · 587-590 · 142</code></td><td>El aviso pasa a Barlow 11 px centrada, con <code>#aab1b9</code> normal y <code>#ffb35c</code> de alerta sobre la banda. El <code>TooltipWindow</code> toma el LnF del panel: fondo grafito, borde y texto claro.</td><td><span class="pill">bajo</span></td></tr>
+        <tr><td><span class="id">C13</span></td><td><b>Fuente</b><br>helper nuevo</td><td><code>fuente(tam, peso, condensed)</code> en el namespace anónimo, leyendo las TTF de <code>BinaryData</code> (o del sistema si no se embeben); reemplaza los <code>juce::Font(10.0f)</code>, <code>11.5f</code>, etc. repartidos por el archivo.</td><td><span class="pill">bajo</span></td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="cab-grupo"><h3>plugin/src/ventana.h</h3><span>sólo miembros privados</span></div>
+    <div class="tabla-env"><table>
+      <thead><tr><th>ID</th><th>Dónde</th><th>Qué cambia</th><th>Riesgo</th></tr></thead>
+      <tbody>
+        <tr><td><span class="id">H1</span></td><td><b>Miembros nuevos</b></td><td><code>AspectoPanel</code> (LnF de botones sistema, aviso y tooltip), <code>AspectoTeclado</code>, las dos <code>juce::Image</code> del cepillado y los helpers de fuente. Se declaran antes de los componentes que los usan y se desasocian con <code>setLookAndFeel(nullptr)</code> en <code>~Panel()</code> y <code>~Ventana()</code>.</td><td><span class="pill med">medio</span></td></tr>
+        <tr><td><span class="id">H2</span></td><td><b>Lo que no se toca</b></td><td><code>zonas()</code>, <code>Ancho</code>, <code>Alto</code>, <code>Franja</code>, <code>BandaY</code>, las firmas de <code>Pantallas</code>, <code>Digitos</code>, <code>Boton</code>, <code>Control</code> y <code>Sinfin</code>, y todos los <code>setBounds</code>. Si un cambio obliga a mover un miembro o una firma, es señal de que se está saliendo del alcance.</td><td><span class="pill">—</span></td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="cab-grupo"><h3>Otros archivos</h3><span>build, fuentes y documentación</span></div>
+    <div class="tabla-env"><table>
+      <thead><tr><th>ID</th><th>Archivo</th><th>Qué cambia</th><th>Riesgo</th></tr></thead>
+      <tbody>
+        <tr><td><span class="id">V1</span></td><td><code>plugin/CMakeLists.txt</code></td><td><code>juce_add_binary_data</code> con las TTF y <code>OFL.txt</code> para el target de la UI, o <code>target_sources</code> si no se embeben. No se tocan targets, flags ni dependencias.</td><td><span class="pill">bajo</span></td></tr>
+        <tr><td><span class="id">V2</span></td><td><code>plugin/src/fuentes/</code> (nuevo)</td><td>Barlow 500/600/700 y Barlow Condensed 700 en TTF + <code>OFL.txt</code> (SIL OFL 1.1). Se bajan de Google Fonts / github.com/google/fonts.</td><td><span class="pill">bajo</span></td></tr>
+        <tr><td><span class="id">V3</span></td><td><code>plugin/tests/prueba_ventana.cpp</code></td><td>No se toca. Tiene que seguir pasando igual: 0 solapamientos, 0 controles fuera del panel y 0 de 64 clics errados tanto a 0.67 como a 2.00.</td><td><span class="pill">—</span></td></tr>
+        <tr><td><span class="id">V4</span></td><td><code>procesador.*</code>, <code>emulador/</code>, <code>gearmulator/</code>, <code>roms/</code></td><td>No se tocan. Tampoco se versiona ningún <code>.bin</code> ni material de Roland.</td><td><span class="pill">—</span></td></tr>
+        <tr><td><span class="id">V5</span></td><td><code>docs/diseno/</code> y skill</td><td>Este documento, el mockup, <code>actual.png</code>, las fuentes woff2 con su <code>OFL.txt</code> y la skill propia del proyecto (<code>.claude/skills/gd800-panel/</code>) con identidad, paleta, reglas y checklist de revisión.</td><td><span class="pill">bajo</span></td></tr>
+        <tr><td><span class="id">V6</span></td><td><code>docs/panel.md</code></td><td>Al terminar la etapa 5, anotar la paleta y el criterio de <code>env</code> en naranja ocre si corresponde. Hoy no documenta colores.</td><td><span class="pill">bajo</span></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- 07 ------------------------------------------------------------------ -->
+  <section id="estados">
+    <div class="sec-cab"><span class="n">07</span><h2>Estados e interacción</h2></div>
+    <p class="lema">La estética no agrega ni quita comportamiento: sólo define cómo se ve cada estado que ya existe en el código. <b>Ningún estado nuevo de mouse o teclado.</b></p>
+    <div class="tabla-env"><table>
+      <thead><tr><th>Estado</th><th>Cuándo</th><th>Qué se ve</th><th>Dónde se pinta</th></tr></thead>
+      <tbody>
+        <tr><td><b>Reposo</b></td><td>Sin interacción</td><td>Bisel, luz superior y sombra inferior; LED según lo que manda el firmware.</td><td><code>Boton</code>, <code>Control</code>, <code>Sinfin</code></td></tr>
+        <tr><td><b>Hover</b></td><td>El mouse está encima</td><td>Botón, tapa o perilla aclaran ~10%; el LED no cambia.</td><td><code>paintButton</code> (<code>_encima</code>), <code>:hover</code> del mockup</td></tr>
+        <tr><td><b>Presionado</b></td><td>Botón abajo</td><td>Baja 1 px, sombra interior, sin luz superior. El re-bajado de 100 ms de <code>Boton::mouseUp</code> se conserva tal cual.</td><td><code>Boton::paintButton</code></td></tr>
+        <tr><td><b>Agarrado</b></td><td>Arrastrando slider o perilla</td><td>Tapa o perilla más clara y canal más hundido. La rueda suma ±2 como hoy.</td><td><code>Control::paint</code>, <code>Sinfin::paint</code></td></tr>
+        <tr><td><b>Prendido / apagado</b></td><td>Luz del firmware</td><td>Prendido: núcleo radial + halo rojo. Apagado: vidrio oscuro sin halo.</td><td><code>pintarLuz</code>, <code>Boton</code>, luces de grupo</td></tr>
+        <tr><td><b>Titilando</b></td><td><code>Luz::Titila</code></td><td>Parpadea a 2 Hz (250 ms), como hoy, con el mismo halo.</td><td><code>prendida()</code> (sin cambios)</td></tr>
+        <tr><td><b>Deshabilitado</b></td><td><code>m_reparto</code> en Single</td><td>Tecla atenuada (menos saturación y brillo); el texto sigue legible.</td><td>LnF del panel (C10)</td></tr>
+        <tr><td><b>Foco de teclado</b></td><td>Sólo <code>m_teclado</code></td><td>Sin marco perimetral; botones y sliders siguen con <code>setWantsKeyboardFocus(false)</code>.</td><td>Sin cambios</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- 08 ------------------------------------------------------------------ -->
+  <section id="plan">
+    <div class="sec-cab"><span class="n">08</span><h2>Plan por etapas</h2></div>
+    <p class="lema">Cuando apruebes, se avanza de a una etapa por vez, cada una con su captura y su prueba verde antes de pasar a la siguiente. <b>El HTML queda como referencia</b>; si algo del mockup no se puede dibujar igual en JUCE, se avisa antes de cambiarlo.</p>
+    <div class="etapas">
+      <div class="etapa"><div class="e-num">Etapa 0<small>tu decisión</small></div><div><h4>Aprobación del diseño</h4><p>Leés este documento, contestás las preguntas de abajo y das el visto bueno. No se toca código.</p><div class="hecho">Hecho cuando: hay aprobación explícita sobre estos archivos.</div></div></div>
+      <div class="etapa"><div class="e-num">Etapa 1<small>base</small></div><div><h4>Tokens, fuentes y LookAndFeel</h4><p>C1, C10, C11, C12, C13, H1, V1, V2. TTF + <code>OFL.txt</code>, <code>fuentes/</code>, <code>AspectoPanel</code>, <code>AspectoTeclado</code>, aviso y tooltip.</p><div class="hecho">Hecho cuando: compila Release, <code>prueba_ventana</code> da 0 de 64 y el teclado, ROMs, LCD y reparto se ven con el estilo nuevo en la captura.</div></div></div>
+      <div class="etapa"><div class="e-num">Etapa 2<small>fondo</small></div><div><h4>Material, franja, banda y secciones</h4><p>C2 y C3: cepillado cacheado, relieves, TVF con acento, rótulos y luces de grupo.</p><div class="hecho">Hecho cuando: <code>prueba_ventana</code> sigue verde y la captura muestra el cepillado suave sin ensuciar los rótulos.</div></div></div>
+      <div class="etapa"><div class="e-num">Etapa 3<small>controles</small></div><div><h4>Botones, sliders, perillas y sinfín</h4><p>C4, C5, C6 y C7.</p><div class="hecho">Hecho cuando: compila, <code>prueba_ventana</code> verde y a mano se probó arrastre, rueda, Shift y agarre en sliders, perillas y sinfín.</div></div></div>
+      <div class="etapa"><div class="e-num">Etapa 4<small>pantallas</small></div><div><h4>LCD, display y botón LCD</h4><p>C8, C9 y el cierre de C10 con los tres temas de color.</p><div class="hecho">Hecho cuando: <code>prueba_ventana</code> verde y hay capturas con LCD naranja, verde y azul.</div></div></div>
+      <div class="etapa"><div class="e-num">Etapa 5<small>cierre</small></div><div><h4>Pruebas finales y documentación</h4><p><code>prueba_plugin</code>, <code>ctest</code>, captura a 2/3 y a 2×, <code>docs/panel.md</code> (V6) y skill al día.</p><div class="hecho">Hecho cuando: todo verde, sin advertencias nuevas de compilación y con las capturas guardadas.</div></div></div>
+    </div>
+  </section>
+
+  <!-- 09 ------------------------------------------------------------------ -->
+  <section id="preguntas">
+    <div class="sec-cab"><span class="n">09</span><h2>Para aprobar</h2></div>
+    <p class="lema">Estas son las decisiones que <b>no puedo tomar por vos</b> porque cambian cómo se ve el panel. Con que digas «va» o «cambiemos tal cosa», arranco por la etapa 1.</p>
+    <div class="preguntas">
+      <div class="pregunta">¿El plateado lleva cepillado suave (se nota de cerca, como en el mockup) o preferís el plateado liso como hoy, sólo con mejor degradado?</div>
+      <div class="pregunta">¿Las etiquetas de las tres envolventes (PITCH/TVF/TVA ENV) van en ocre <code>#703302</code>, como están en el mockup, o todas en tinta negra?</div>
+      <div class="pregunta">El botón LCD: ¿te va que sea una tecla pintada con el color activo y el texto «LCD» (como en el mockup), o lo preferís como una pastilla de color sin texto?</div>
+      <div class="pregunta">Teclado: ¿blancas marfil con C1…C8 en los Do, negras grafito y tecla pulsada naranja?</div>
+      <div class="pregunta">La marca «Garyware / GD-800» con la barra naranja vertical a la izquierda: ¿tal cual se ve en el mockup?</div>
+      <div class="pregunta">¿Embebemos las Barlow (4 TTF, ~400 KB, OFL 1.1) en el plugin o usamos la fuente del sistema (Bahnschrift / Segoe UI) para no engordar el binario?</div>
+      <div class="pregunta">El botón «ROMs» y el selector de reparto MIDI pasan a verse igual que el resto de las teclas del panel. ¿Se unifican del todo o los dejamos ligeramente distintos para que se note que son del emulador y no del 800?</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>Garyware GD-800 · documento de diseño del panel · v1 · 19 dic 2026 · Licencia GPL v3.</span>
+  <span>Emulador no oficial, sin relación con Roland. Las marcas y nombres citados pertenecen a sus dueños; este documento no incluye ni incluirá ROMs ni material de Roland. Tipografías Barlow bajo SIL OFL 1.1.</span>
+</footer>
+
+<script src="mockup.js"></script>
+</body>
+</html>
