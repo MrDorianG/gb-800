@@ -36,10 +36,6 @@ Hace falta Visual Studio 2022 con C++, CMake y Git.
    ```
 4. Las pruebas del sinte están en `emulador/` (`ctest`), y las del plugin en `prueba_plugin` y `prueba_ventana`. Todas necesitan las ROMs.
 
-## Instalar en FL Studio
-
-Con FL cerrado, copiá `GD-800.vst3` a `C:\Program Files\Common Files\VST3`. FL 20 no lo encuentra en otras carpetas.
-
 ## Qué tiene
 
 - Los 64 patches internos, modo Single, SysEx.
