@@ -1,4 +1,4 @@
-# Garyware GD-800
+# GD-800
 
 Emulador del sintetizador digital de 1991 que inspira su nombre. No imita el sonido a oído: corre el **firmware original 1.03 del JD-800** sobre una CPU H8/532 emulada, y el firmware maneja un **JD-990 completo** emulado por [JADE](https://theusualsuspects.io/downloads/jade). Viene como VST3 y como programa independiente, para Windows.
 
