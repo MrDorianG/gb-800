@@ -72,9 +72,16 @@ Procesador::Procesador()
 		m_carpeta = juce::File(fija);
 	else
 	{
-		juce::PropertiesFile p(opciones()), viejo(opcionesViejas());
-		if(const auto c = carpetaGuardada(p, viejo); juce::File::isAbsolutePath(c))
-			m_carpeta = juce::File(c);
+		juce::PropertiesFile p(opciones());
+		for(const auto& o : opcionesViejas())
+		{
+			juce::PropertiesFile viejo(o);
+			if(const auto c = carpetaGuardada(p, viejo); juce::File::isAbsolutePath(c))
+			{
+				m_carpeta = juce::File(c);
+				break;
+			}
+		}
 	}
 	m_pedido = m_armando = true;
 	startThread();
@@ -90,17 +97,18 @@ Procesador::~Procesador()
 juce::PropertiesFile::Options Procesador::opciones()
 {
 	juce::PropertiesFile::Options o;	// sólo guarda la ruta de la carpeta
-	o.applicationName = "GD-800";
+	o.applicationName = "GB-800";
 	o.folderName = "Garyware";
 	o.filenameSuffix = "ajustes";
 	return o;
 }
 
-juce::PropertiesFile::Options Procesador::opcionesViejas()
+std::array<juce::PropertiesFile::Options, 2> Procesador::opcionesViejas()
 {
-	auto o = opciones();
-	o.applicationName = o.folderName = "Emulador JD-800";
-	return o;
+	auto gd = opciones(), emulador = opciones();
+	gd.applicationName = "GD-800";
+	emulador.applicationName = emulador.folderName = "Emulador JD-800";
+	return {gd, emulador};
 }
 
 juce::String Procesador::carpetaGuardada(juce::PropertiesFile& _nuevo, juce::PropertiesFile& _viejo)
@@ -226,7 +234,8 @@ void Procesador::getStateInformation(juce::MemoryBlock& _datos)
 	const std::lock_guard lock(m_mutex);
 	if(s && !m_pedido)
 		m_estado = std::move(estado);
-	// Marca, color y después lo del sinte. Lo que no empieza con la marca es de antes del GD-800.
+	// Marca, color y después lo del sinte. La marca sigue siendo GD8, de cuando se llamaba
+	// GD-800: si cambia, los proyectos guardados no abren. Lo que no empieza con la marca es todavía anterior.
 	const uint8_t cabeza[] = {'G', 'D', '8', 1, m_color.load()};
 	_datos.replaceAll(cabeza, sizeof(cabeza));
 	_datos.append(m_estado.data(), m_estado.size());

@@ -31,17 +31,17 @@ cmake -S plugin -B build/plugin
 cmake --build build/plugin --config Release --target JD800_VST3 JD800_Standalone prueba_plugin -- -m:1 -p:CL_MPCount=2
 ```
 
-✅ FL Studio 20 no encontró el VST3 en una carpeta agregada a mano. Hay que copiar `GD-800.vst3` a `C:\Program Files\Common Files\VST3`, con FL cerrado.
+✅ FL Studio 20 no encontró el VST3 en una carpeta agregada a mano. Hay que copiar `GB-800.vst3` a `C:\Program Files\Common Files\VST3`, con FL cerrado.
 
-La primera vez el plugin pide la carpeta de las ROMs. Las reconoce por contenido, hasta dos subcarpetas adentro. Guarda sólo la ruta, en `%APPDATA%\Garyware`. Si encuentra la de antes, en `%APPDATA%\Emulador JD-800`, la pasa sola.
+La primera vez el plugin pide la carpeta de las ROMs. Las reconoce por contenido, hasta dos subcarpetas adentro. Guarda sólo la ruta, en `%APPDATA%\Garyware`. Si encuentra la de antes (`GD-800.ajustes` en esa carpeta, o `%APPDATA%\Emulador JD-800`), la pasa sola.
 
 ## Nombre
 
-Desde el 19/12/2026 se llama **Garyware GD-800**. Los códigos internos (`Ejdx` y `Jd80`) no cambiaron, así los proyectos guardados lo siguen encontrando. ✅ En FL hace falta buscar plugins una vez (Options, Manage plugins, Find plugins): antes de eso, un proyecto viejo avisa que falta "Emulador JD-800"; después abre entero.
+Se llama **Garyware GB-800**. Antes fue Emulador JD-800 y, hasta la versión 0.9.0, GD-800. Los códigos internos (`Ejdx` y `Jd80`) no cambiaron, así los proyectos guardados lo siguen encontrando. ✅ En FL hace falta buscar plugins una vez (Options, Manage plugins, Find plugins): antes de eso, un proyecto viejo avisa que falta "Emulador JD-800"; después abre entero.
 
 ## Qué se guarda en el proyecto
 
-✅ Delante de la memoria del 800 van 5 bytes: `G D 8 01` y el color de las pantallas (0 naranja, 1 verde, 2 azul). Un proyecto sin esa marca es de antes del cambio de nombre y abre en naranja.
+✅ Delante de la memoria del 800 van 5 bytes: `G D 8 01` (quedó así del nombre GD-800, y no se cambia para que los proyectos abran) y el color de las pantallas (0 naranja, 1 verde, 2 azul). Un proyecto sin esa marca es de antes del cambio de nombre y abre en naranja.
 
 
 ✅ La memoria con batería del 800 (`C:0000-7FFF`) conserva los 64 patches, el patch elegido, la afinación y los ajustes MIDI. No conserva el patch que se está editando.

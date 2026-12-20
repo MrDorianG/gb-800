@@ -1,11 +1,11 @@
 ---
-name: gd800-panel
-description: Identidad visual, paleta, reglas de arquitectura y checklist de revisión del panel del emulador JD-800 (Garyware GD-800). Usar al tocar cualquier pintura, tipografía, color o LookAndFeel de plugin/src/ventana.* o al revisar capturas del panel.
+name: gb800-panel
+description: Identidad visual, paleta, reglas de arquitectura y checklist de revisión del panel del emulador JD-800 (Garyware GB-800). Usar al tocar cualquier pintura, tipografía, color o LookAndFeel de plugin/src/ventana.* o al revisar capturas del panel.
 ---
 
-# Panel Garyware GD-800
+# Panel Garyware GB-800
 
-La referencia es **el original**: el plano del panel de `docs/referencias/roland-jd800-service-manual.pdf` (página 1) y las fotos de `docs/diseno/referencias/`. Cómo quedó: `salida/gd800/panel-nuevo*.png` y `docs/panel.md`.
+La referencia es **el original**: el plano del panel de `docs/referencias/roland-jd800-service-manual.pdf` (página 1) y las fotos de `docs/diseno/referencias/`. Cómo quedó: `salida/gb800/panel-nuevo*.png` y `docs/panel.md`.
 `docs/diseno/index.html` es la propuesta anterior (plateada, con botón LCD y a medio terminar): sirve de antecedente, no manda.
 
 ## Identidad
@@ -15,7 +15,7 @@ La referencia es **el original**: el plano del panel de `docs/referencias/roland
 - El color de las pantallas se cambia con un clic en ellas. No hay botón LCD.
 - LAYER (cuáles suenan) y ACTIVE (cuáles se editan) van en dos grupos separados: lo pidió el usuario para saber siempre qué edita.
 - Las curvas de las envolventes siguen a los sliders.
-- Marca «Garyware GD-800». Prohibido: logos o la palabra Roland, imágenes de terceros, copiar la letra del logo del 800.
+- Marca «Garyware GB-800». Prohibido: logos o la palabra Roland, imágenes de terceros, copiar la letra del logo del 800.
 
 ## Dónde está cada cosa
 
@@ -35,6 +35,6 @@ La referencia es **el original**: el plano del panel de `docs/referencias/roland
 ## Antes de cerrar un cambio
 
 1. Compilar `JD800_VST3 JD800_Standalone prueba_plugin prueba_ventana` en Release.
-2. `prueba_ventana roms`: todo bien. Deja fotos en `%TEMP%\gd800*.png` (Single en los tres colores, y Multi). Mirarlas ampliadas.
+2. `prueba_ventana roms`: todo bien. Deja fotos en `%TEMP%\gb800*.png` (Single en los tres colores, y Multi). Mirarlas ampliadas.
 3. `prueba_plugin <vst3> roms` sola, sin otra cosa corriendo. Si falla el rendimiento, medir alternado con la versión instalada.
 4. Actualizar `docs/panel.md`.

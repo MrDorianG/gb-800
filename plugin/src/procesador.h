@@ -10,6 +10,7 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <juce_audio_utils/juce_audio_utils.h>
 
+#include <array>
 #include <atomic>
 #include <bitset>
 #include <memory>
@@ -100,7 +101,7 @@ public:
 
 	// --- Ajustes de la máquina: sólo la carpeta de las ROMs ---
 	static juce::PropertiesFile::Options opciones();
-	static juce::PropertiesFile::Options opcionesViejas();	// las de cuando se llamaba Emulador JD-800
+	static std::array<juce::PropertiesFile::Options, 2> opcionesViejas();	// las de GD-800 y Emulador JD-800, sus nombres anteriores
 	// La ruta guardada; si sólo está en los ajustes viejos, la pasa a los nuevos
 	static juce::String carpetaGuardada(juce::PropertiesFile& _nuevo, juce::PropertiesFile& _viejo);
 

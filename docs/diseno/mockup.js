@@ -1,4 +1,4 @@
-/* Mockup del panel Garyware GD-800 (propuesta v1).
+/* Mockup del panel Garyware GB-800 (propuesta v1).
    Arma el DOM con las mismas coordenadas lógicas que plugin/src/ventana.cpp (1400×594).
    Las funciones que no empiezan con "crear" agregan directo al mockup #mock. */
 (() => {
@@ -456,7 +456,7 @@
     tecla('LCD', 14, 394, 70, 24, { lcd: true, id: 'btn-lcd' }).title = 'Color de las pantallas';
     tecla('ROMs', 88, 394, 60, 24, { sistema: true }).title = 'Carpeta de ROMs';
     const marca = el('div', 'marca');
-    marca.append(el('span', 'marca-gary', 'Garyware'), el('span', 'marca-gd', 'GD-800'));
+    marca.append(el('span', 'marca-gary', 'Garyware'), el('span', 'marca-gb', 'GB-800'));
     mock.append(marca);
     mock.append(el('div', 'flecha arriba'), el('div', 'flecha abajo'));
 
@@ -598,7 +598,7 @@
     const pant = $('#cv-pantallas');
     if (pant) dibujarLcd(pant, ['Patch   A-11  Garyware', 'JD-800  Patch 01', 'Tone 1  Internal', 'Cutoff 96 Res 38'], { cursor: 54 });
     const glcd = $('.g-lcd canvas');
-    if (glcd) dibujarLcd(glcd, ['Garyware  v1.0', 'GD-800  Panel '], { panes: [{ desde: 0, letras: 14 }] });
+    if (glcd) dibujarLcd(glcd, ['Garyware  v1.0', 'GB-800  Panel '], { panes: [{ desde: 0, letras: 14 }] });
     const gdig = $('.g-dig canvas');
     if (gdig) dibujarDigitos(gdig, [0b0111111, 0b1111111]); // "80"
   }

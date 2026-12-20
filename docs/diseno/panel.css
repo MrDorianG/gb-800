@@ -1,4 +1,4 @@
-/* Mockup del panel GD-800 (propuesta v1). Coordenadas lógicas 1400×594, como ventana.cpp. */
+/* Mockup del panel GB-800 (propuesta v1). Coordenadas lógicas 1400×594, como ventana.cpp. */
 .mock {
   position: relative; width: 1400px; height: 594px; overflow: hidden; user-select: none;
   background: #a0a3a6; color: var(--texto); font-family: var(--f);
@@ -127,7 +127,7 @@
 .marca::before { content: ""; position: absolute; left: -7px; top: 23px; width: 3px; height: 35px; border-radius: 2px;
   background: linear-gradient(180deg, #ffb45c, #ff8a1e 45%, #c6600c); box-shadow: 0 0 6px rgba(255,138,30,.35); }
 .marca-gary { display: block; padding-left: 2px; padding-top: 3px; font: italic 500 15px/1 var(--f); color: #c3c8ce; letter-spacing: .02em; }
-.marca-gd { display: block; margin-top: 3px; font: 700 40px/.95 var(--fc); color: #f4f6f8; letter-spacing: .012em; text-shadow: 0 1px 0 rgba(0,0,0,.55); }
+.marca-gb { display: block; margin-top: 3px; font: 700 40px/.95 var(--fc); color: #f4f6f8; letter-spacing: .012em; text-shadow: 0 1px 0 rgba(0,0,0,.55); }
 
 /* --- Flechas del Value --- */
 .flecha { position: absolute; left: 443.5px; width: 0; height: 0; border-left: 3.5px solid transparent; border-right: 3.5px solid transparent; filter: drop-shadow(0 1px 0 rgba(0,0,0,.55)); }

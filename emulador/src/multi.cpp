@@ -148,7 +148,7 @@ namespace jd800
 		}
 
 		std::vector<uint8_t> r(sx::PerfSize);
-		std::copy_n("GD-800 MULTI    ", 16, r.begin());
+		std::copy_n("GB-800 MULTI    ", 16, r.begin());
 		// 16: qué parte manda en el sincronismo, y 17 a 24: voces reservadas. El 800 no tiene ninguna
 		// de las dos cosas.
 		const auto* e = &_o[Placa::Partes * 5];

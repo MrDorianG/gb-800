@@ -115,7 +115,7 @@ int main(const int _argc, char** _argv)
 		if(!probar("el DAW lo reconoce como instrumento", hay.size() == 1 && hay[0]->isInstrument))
 			return 1;
 		h.que = *hay[0];
-		probar("se llama Garyware GD-800", h.que.manufacturerName == "Garyware" && h.que.name == "GD-800");
+		probar("se llama Garyware GB-800", h.que.manufacturerName == "Garyware" && h.que.name == "GB-800");
 		printf("       %s, %s\n", h.que.name.toRawUTF8(), h.que.version.toRawUTF8());
 
 		const auto nota = [](const double _t, const int _n, const double _largo, std::vector<Nota>& _v)

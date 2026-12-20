@@ -1,6 +1,6 @@
 # El plugin: VST3 y standalone. El sinte está en ../emulador; acá sólo está lo que lo une a JUCE.
 cmake_minimum_required(VERSION 3.22)
-project(jd800plugin VERSION 0.9.0 LANGUAGES C CXX)
+project(jd800plugin VERSION 0.9.1 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -12,8 +12,8 @@ add_subdirectory(../gearmulator/source/3rdparty/JUCE juce EXCLUDE_FROM_ALL)
 
 juce_add_plugin(JD800
 	COMPANY_NAME "Garyware"
-	PRODUCT_NAME "GD-800"
-	BUNDLE_ID "ar.garyware.gd800"
+	PRODUCT_NAME "GB-800"
+	BUNDLE_ID "ar.garyware.gb800"
 	PLUGIN_MANUFACTURER_CODE Ejdx
 	PLUGIN_CODE Jd80
 	FORMATS VST3 Standalone

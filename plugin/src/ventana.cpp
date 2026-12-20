@@ -961,7 +961,7 @@ void Panel::pintarFondo(juce::Graphics& _g) const
 	_g.setFont(fuente(Letra::Italica, 17));
 	_g.drawText("Garyware", 14, 330, 120, 18, juce::Justification::left);
 	_g.setFont(fuente(Letra::Titulo, 44));
-	_g.drawText("GD-800", 13, 346, 130, 42, juce::Justification::left);
+	_g.drawText("GB-800", 13, 346, 130, 42, juce::Justification::left);
 
 	// El marco único del display y las dos pantallas
 	const juce::Rectangle<float> marco(544, 325, 746, 91);

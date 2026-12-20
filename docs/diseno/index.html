@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Garyware GD-800 · Diseño del panel (propuesta v1)</title>
-<meta name="description" content="Propuesta de diseño estético para el panel del emulador JD-800 Garyware GD-800: mockup interactivo, paleta, componentes, lista de cambios y plan. Documento previo a tocar el plugin.">
+<title>Garyware GB-800 · Diseño del panel (propuesta v1)</title>
+<meta name="description" content="Propuesta de diseño estético para el panel del emulador JD-800 Garyware GB-800: mockup interactivo, paleta, componentes, lista de cambios y plan. Documento previo a tocar el plugin.">
 <link rel="stylesheet" href="doc.css">
 <link rel="stylesheet" href="panel.css">
 <link rel="stylesheet" href="detalles.css">
@@ -12,7 +12,7 @@
 <body>
 
 <header class="barra">
-  <span class="marca-mini">Garyware <span>GD-800</span></span>
+  <span class="marca-mini">Garyware <span>GB-800</span></span>
   <nav>
     <a href="#resumen">Resumen</a>
     <a href="#mockup">Mockup</a>
@@ -30,7 +30,7 @@
 
   <section class="hero">
     <div class="ceja">Propuesta de diseño · v1 · 19 dic 2026</div>
-    <h1>Garyware <em>GD-800</em><br>el panel</h1>
+    <h1>Garyware <em>GB-800</em><br>el panel</h1>
     <p class="bajada">Cómo se vería el emulador del JD-800 si el panel plateado, las canaletas, las pantallas y los LEDs se dibujaran como piezas de hardware y no como controles por defecto. Este documento es la referencia para aprobar: <strong>todavía no se tocó nada del plugin.</strong></p>
     <div class="fichas">
       <span class="ficha ambar">Propuesta · esperando aprobación</span>
@@ -72,7 +72,7 @@
 
     <div class="escena" id="escena">
       <div class="escena-mando">
-        <div class="titulo">GD-800 <small>mockup 1400 × 594</small></div>
+        <div class="titulo">GB-800 <small>mockup 1400 × 594</small></div>
         <div class="botonera">
           <button type="button" class="activo" data-vista="mockup">Mockup propuesto</button>
           <button type="button" data-vista="real">Captura actual</button>
@@ -157,7 +157,7 @@
     <p class="lema">Una sola familia para todo el panel: <b>Barlow</b> y <b>Barlow Condensed</b> (Jeremy Tribby, SIL OFL 1.1). Hoy cada control usa la fuente por defecto de JUCE; la propuesta la reemplaza por esta en rótulos, marca, botones, aviso, LCD (la matriz 5×8 se dibuja igual, con los puntos de siempre) y display.</p>
     <div class="tipo-caja">
       <div class="tipo-muestra">
-        <div class="grande">GD-800</div>
+        <div class="grande">GB-800</div>
         <div class="italica">Garyware</div>
         <div class="rot">Cabecera de sección · Condensed 700 · 13 px</div>
         <div class="cond">PALETTE · LFO 1 · PITCH ENV · WG · TVF · TVA</div>
@@ -214,7 +214,7 @@
         <tr><td><span class="id">V2</span></td><td><code>plugin/src/fuentes/</code> (nuevo)</td><td>Barlow 500/600/700 y Barlow Condensed 700 en TTF + <code>OFL.txt</code> (SIL OFL 1.1). Se bajan de Google Fonts / github.com/google/fonts.</td><td><span class="pill">bajo</span></td></tr>
         <tr><td><span class="id">V3</span></td><td><code>plugin/tests/prueba_ventana.cpp</code></td><td>No se toca. Tiene que seguir pasando igual: 0 solapamientos, 0 controles fuera del panel y 0 de 64 clics errados tanto a 0.67 como a 2.00.</td><td><span class="pill">—</span></td></tr>
         <tr><td><span class="id">V4</span></td><td><code>procesador.*</code>, <code>emulador/</code>, <code>gearmulator/</code>, <code>roms/</code></td><td>No se tocan. Tampoco se versiona ningún <code>.bin</code> ni material de Roland.</td><td><span class="pill">—</span></td></tr>
-        <tr><td><span class="id">V5</span></td><td><code>docs/diseno/</code> y skill</td><td>Este documento, el mockup, <code>actual.png</code>, las fuentes woff2 con su <code>OFL.txt</code> y la skill propia del proyecto (<code>.claude/skills/gd800-panel/</code>) con identidad, paleta, reglas y checklist de revisión.</td><td><span class="pill">bajo</span></td></tr>
+        <tr><td><span class="id">V5</span></td><td><code>docs/diseno/</code> y skill</td><td>Este documento, el mockup, <code>actual.png</code>, las fuentes woff2 con su <code>OFL.txt</code> y la skill propia del proyecto (<code>.claude/skills/gb800-panel/</code>) con identidad, paleta, reglas y checklist de revisión.</td><td><span class="pill">bajo</span></td></tr>
         <tr><td><span class="id">V6</span></td><td><code>docs/panel.md</code></td><td>Al terminar la etapa 5, anotar la paleta y el criterio de <code>env</code> en naranja ocre si corresponde. Hoy no documenta colores.</td><td><span class="pill">bajo</span></td></tr>
       </tbody>
     </table></div>
@@ -262,7 +262,7 @@
       <div class="pregunta">¿Las etiquetas de las tres envolventes (PITCH/TVF/TVA ENV) van en ocre <code>#703302</code>, como están en el mockup, o todas en tinta negra?</div>
       <div class="pregunta">El botón LCD: ¿te va que sea una tecla pintada con el color activo y el texto «LCD» (como en el mockup), o lo preferís como una pastilla de color sin texto?</div>
       <div class="pregunta">Teclado: ¿blancas marfil con C1…C8 en los Do, negras grafito y tecla pulsada naranja?</div>
-      <div class="pregunta">La marca «Garyware / GD-800» con la barra naranja vertical a la izquierda: ¿tal cual se ve en el mockup?</div>
+      <div class="pregunta">La marca «Garyware / GB-800» con la barra naranja vertical a la izquierda: ¿tal cual se ve en el mockup?</div>
       <div class="pregunta">¿Embebemos las Barlow (4 TTF, ~400 KB, OFL 1.1) en el plugin o usamos la fuente del sistema (Bahnschrift / Segoe UI) para no engordar el binario?</div>
       <div class="pregunta">El botón «ROMs» y el selector de reparto MIDI pasan a verse igual que el resto de las teclas del panel. ¿Se unifican del todo o los dejamos ligeramente distintos para que se note que son del emulador y no del 800?</div>
     </div>
@@ -271,7 +271,7 @@
 </main>
 
 <footer>
-  <span>Garyware GD-800 · documento de diseño del panel · v1 · 19 dic 2026 · Licencia GPL v3.</span>
+  <span>Garyware GB-800 · documento de diseño del panel · v1 · 19 dic 2026 · Licencia GPL v3.</span>
   <span>Emulador no oficial, sin relación con Roland. Las marcas y nombres citados pertenecen a sus dueños; este documento no incluye ni incluirá ROMs ni material de Roland. Tipografías Barlow bajo SIL OFL 1.1.</span>
 </footer>
 

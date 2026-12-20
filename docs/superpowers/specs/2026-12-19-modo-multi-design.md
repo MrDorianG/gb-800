@@ -1,4 +1,4 @@
-# GD-800: modo Multi
+# GB-800: modo Multi
 
 ✅ verificado · 🟡 supuesto
 

@@ -17,7 +17,7 @@ static bool probar(const std::string& _n, const bool _b)
 
 static void ajustes()
 {
-	const auto dir = juce::File::getSpecialLocation(juce::File::tempDirectory).getChildFile("gd800-prueba");
+	const auto dir = juce::File::getSpecialLocation(juce::File::tempDirectory).getChildFile("gb800-prueba");
 	dir.deleteRecursively();
 	dir.createDirectory();
 	{
@@ -32,7 +32,10 @@ static void ajustes()
 		nuevo.setValue("carpetaRoms", "C:\\y");
 		probar("si ya hay una ruta nueva, queda esa", Procesador::carpetaGuardada(nuevo, viejo) == "C:\\y");
 	}
-	probar("los ajustes van a la carpeta Garyware", Procesador::opciones().folderName == "Garyware" && Procesador::opciones().applicationName == "GD-800");
+	probar("los ajustes van a la carpeta Garyware", Procesador::opciones().folderName == "Garyware" && Procesador::opciones().applicationName == "GB-800");
+	const auto viejas = Procesador::opcionesViejas();
+	probar("primero busca los ajustes del GD-800 y después los del Emulador JD-800",
+		viejas[0].folderName == "Garyware" && viejas[0].applicationName == "GD-800" && viejas[1].folderName == "Emulador JD-800");
 	dir.deleteRecursively();
 }
 
@@ -259,7 +262,7 @@ static void ventana()
 		tocar("Active A");
 		bien &= v() == std::pair{13, 5};
 		probar("Layer y Active son independientes", bien);
-		foto("gd800-tones");
+		foto("gb800-tones");
 		tocar("Active A");
 		tocar("Layer B");
 		probar("y vuelven", v() == std::pair{15, 4});
@@ -290,7 +293,7 @@ static void ventana()
 		probar("con todo al máximo no se salen", adentro);
 	}
 
-	for(const auto& [c, nombre] : {std::pair{ColorLcd::Verde, "gd800-verde"}, {ColorLcd::Azul, "gd800-azul"}, {ColorLcd::Naranja, "gd800-single"}})
+	for(const auto& [c, nombre] : {std::pair{ColorLcd::Verde, "gb800-verde"}, {ColorLcd::Azul, "gb800-azul"}, {ColorLcd::Naranja, "gb800-single"}})
 	{
 		p.setColorLcd(c);
 		juce::MessageManager::getInstance()->runDispatchLoopUntil(300);
@@ -363,7 +366,7 @@ static void ventana()
 	}
 	reparto->triggerClick();
 	esperarMs(500);
-	foto("gd800");
+	foto("gb800");
 }
 
 int main(const int _argc, char** _argv)

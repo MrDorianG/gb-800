@@ -1,6 +1,6 @@
 # Modo Multi: plan de construcción
 
-**Objetivo:** que el GD-800 toque las 5 partes y la Special Part, manejado por el firmware.
+**Objetivo:** que el GB-800 toque las 5 partes y la Special Part, manejado por el firmware.
 **Diseño:** [2026-12-19-modo-multi-design.md](../specs/2026-12-19-modo-multi-design.md). Se construye acá, tarea por tarea.
 **Reglas:** JADE no se modifica. Single suena igual que antes. Los proyectos viejos abren. No hay commits (no es un repo git).
 

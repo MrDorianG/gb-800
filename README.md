@@ -1,8 +1,8 @@
-# GD-800
+# GB-800
 
 Emulador del sintetizador digital de 1991 que inspira su nombre. No imita el sonido a oído: corre el **firmware original 1.03 del JD-800** sobre una CPU H8/532 emulada, y el firmware maneja un **JD-990 completo** emulado por [JADE](https://theusualsuspects.io/downloads/jade). Viene como VST3 y como programa independiente, para Windows.
 
-![Panel del GD-800](docs/imagenes/panel.png)
+![Panel del GB-800](docs/imagenes/panel.png)
 
 > Proyecto personal sin relación con Roland Corporation. "JD-800" y "JD-990" se nombran sólo para decir qué se emula.
 
@@ -17,7 +17,7 @@ Al abrir el plugin por primera vez, el botón **ROMs** de la franja izquierda pi
 
 ## Descargar
 
-La versión compilada para Windows de 64 bits está en [Releases](https://github.com/MrDorianG/gd-800/releases). El ZIP trae el VST3 y el programa independiente, sin ROMs. No están firmados, así que Windows puede mostrar un aviso la primera vez.
+La versión compilada para Windows de 64 bits está en [Releases](https://github.com/MrDorianG/gb-800/releases). El ZIP trae el VST3 y el programa independiente, sin ROMs. No están firmados, así que Windows puede mostrar un aviso la primera vez.
 
 ## Compilar
 
@@ -52,4 +52,4 @@ La documentación técnica está en [`docs/`](docs/), en castellano.
 - Letra [Barlow](https://github.com/jpt/barlow), de Jeremy Tribby, bajo SIL OFL 1.1 ([licencia](plugin/src/fuentes/OFL.txt)).
 - Formato de patches: [JDTools](https://github.com/sagamusix/JDTools), como referencia.
 
-GD-800 se distribuye bajo la **GNU GPL v3**: ver [LICENSE.md](LICENSE.md).
+GB-800 se distribuye bajo la **GNU GPL v3**: ver [LICENSE.md](LICENSE.md).
